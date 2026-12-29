@@ -35,18 +35,36 @@ finish(){
 build(){ local out="$1"; shift; "$cxx" -std=c++20 -O2 -DNDEBUG -pthread ${cpp[@]+"${cpp[@]}"} "$@" -o "$tmp/bin/$out" ${ld[@]+"${ld[@]}"} "${libs[@]}" && echo built; }
 integrity(){
   "$python" - "$root" <<'P'
-import hashlib, json, sys
+import hashlib, json, os, stat, sys
 from pathlib import Path
 root = Path(sys.argv[1])
 digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+present, irregular = set(), []
+def stop(error):
+    raise error
+for folder, folders, files in os.walk(root, onerror=stop):
+    if Path(folder) == root:
+        # A clone keeps its history in the directory .git at the root, a linked worktree has a file of that name.
+        # Only this one entry is left out. It is neither entered nor read.
+        for names, kind in ((folders, stat.S_ISDIR), (files, stat.S_ISREG)):
+            if '.git' in names and kind(os.lstat(root / '.git').st_mode):
+                names.remove('.git')
+    for path in (Path(folder, name) for name in folders + files):
+        mode, name = os.lstat(path).st_mode, path.relative_to(root).as_posix()
+        if stat.S_ISREG(mode):
+            present.add(name)
+        elif not stat.S_ISDIR(mode):
+            irregular.append(name)
+if irregular:
+    sys.exit('symbolic links or special files: ' + ', '.join(sorted(irregular)))
 listed = {}
 for line in (root / 'SHA256SUMS').read_text().splitlines():
     value, name = line.split('  ', 1)
     listed[name] = value
-present = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()} - {'SHA256SUMS'}
+present -= {'SHA256SUMS'}
 bad = [n for n in listed if n not in present or digest(root / n) != listed[n]] + sorted(present - set(listed))
 frozen = json.loads((root / 'checks/frozen.json').read_text())
-bad += [n for n, v in frozen.items() if digest(root / n) != v]
+bad += [n for n, v in frozen.items() if n not in present or digest(root / n) != v]
 if bad:
     sys.exit('changed, missing or unlisted: ' + ', '.join(bad))
 print(f'PASS {len(listed)} files and {len(frozen)} frozen sources')
