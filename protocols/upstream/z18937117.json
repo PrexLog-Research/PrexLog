@@ -1,0 +1,21 @@
+{
+  "id": 18937117,
+  "metadata": {
+    "title": "LO2v2: An Updated and Improved Microservice Dataset of Logs and Metrics",
+    "publication_date": "2026-03-10",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "doi": "10.5281/zenodo.18937117"
+  },
+  "files": [
+    {
+      "key": "light-oauth2-logs.zip",
+      "size": 2904270326,
+      "checksum": "md5:0be676a80f33e9a3cd51971a974682e4",
+      "links": {
+        "self": "https://zenodo.org/api/records/18937117/files/light-oauth2-logs.zip/content"
+      }
+    }
+  ]
+}

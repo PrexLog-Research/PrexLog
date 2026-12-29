@@ -1,0 +1,14 @@
+{
+  "code/bench/build.sh": "9ac61088a35944ba40dc5717bf4987431cfc59642496c6fbea81936459bc5c0a",
+  "code/bench/chunkio.cpp": "51e04c39957aa4c9b9d448d6b05c406ac2be6af7b639bdc69ec9b4ac6d2f2753",
+  "code/bench/coding.hpp": "1a784bca692f9a2c90db08a9b90e35824ccf5fce90859c15cc33179dc01ed646",
+  "code/bench/compare.py": "264fd2fb3a9a8519c1c903441f6d95e667e52e1a95e72c5f2214ba52cf657c9b",
+  "code/bench/tests/binding.cpp": "9d321bafb0b9bb865fd7ecc7a4b6684c84fa7b43acbd3a6923aa2a9b950a280c",
+  "code/bench/tests/boundaries.py": "a46d9f16bdc7f7072e2afa6ac02228ed620c7829e69dadce063aeb7fa60cc2fc",
+  "code/bench/tests/integers.cpp": "21d87ead3d83aa93a7df669e4c795edfdfed12bac78c62b4f912dbdda0a67b37",
+  "code/bench/tests/ports.cpp": "57a1992500313077bdb4ed4f3d92ef298e3f593f07285e03743be4dd487646ca",
+  "code/bench/tests/roundtrip.py": "aedd9aed414be799f62fb306e8930d1b8c6ab062c9eb6f090741b2a0e502b63a",
+  "code/bench/tests/score_test.py": "4187c7402d443c185beca4be5988abbeec8bf4088df70a6a049188a44d16ecc8",
+  "code/bench/trial.py": "51adf96c6e052e004d74bd2b4fff07e423aad6a7a6c9fa045f7efb39b00fdb6e",
+  "code/bench/variants/binding.hpp": "844c52dd61b42c5ca851974ec730132173ba6fe13aa1ce6280acbf2c113739b6"
+}

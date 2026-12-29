@@ -1,0 +1,57 @@
+{
+  "key": "study",
+  "title": "PrexLog",
+  "method": "bind",
+  "header": "binding",
+  "external": "LO",
+  "external_build": "lo_case.py",
+  "arms": [
+    "private",
+    "rigid",
+    "onesided",
+    "icm"
+  ],
+  "matched": "matched",
+  "center": [
+    "bind",
+    "private",
+    "rigid",
+    "onesided",
+    "left",
+    "right",
+    "icm",
+    "solo",
+    "cheap",
+    "sparse",
+    "m0_bind",
+    "matched"
+  ],
+  "extarms": [
+    "bind",
+    "private",
+    "rigid",
+    "onesided",
+    "left",
+    "right",
+    "icm",
+    "solo",
+    "cheap",
+    "sparse",
+    "m0_bind",
+    "xz6",
+    "zstd3"
+  ],
+  "checks": [
+    "integers",
+    "binding",
+    "ports"
+  ],
+  "tests": [
+    "bind",
+    "private",
+    "rigid",
+    "onesided",
+    "icm",
+    "matched"
+  ]
+}
