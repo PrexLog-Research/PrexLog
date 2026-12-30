@@ -1,5 +1,6 @@
 %% begin controls
 Private & 497.517 & 35,906,325 & 4,615,292 & 14/0/2 & 1.02612 & [1.01358, 1.04193] & 0.0167 \\
+\midrule
 ICM & 466.041 & 4,431,049 & 123,159 & 14/0/2 & 1.00129 & [1.00016, 1.00322] & 0.0167 \\
 Rigid & 462.207 & 596,868 & $-$9,428 & 10/1/5 & 1.00028 & [1.00003, 1.00060] & 0.3018 \\
 Unrestricted & 461.582 & $-$28,842 & $-$19,527 & 4/0/12 & 0.99977 & [0.99941, 1.00003] & 0.1536 \\
@@ -12,9 +13,9 @@ Field sites & 3,064,419 & -- & 8,914 & -- \\
 \quad reading the keyed interface & 2,503,865 & 81.71 & 8,093 & 90.79 \\
 Distinct relations with a contact & 17,797,671 & -- & 63,046 & -- \\
 \quad with a positive reward & 4,786,090 & 26.89 & 13,429 & 21.30 \\
-Second exports needed at price zero & 198,024 & -- & 952 & -- \\
-\quad opened at price 24 & 98,729 & 49.86 & 177 & 18.59 \\
-\quad\quad read at least once & 87,218 & 88.34 & 79 & 44.63 \\
+Second exports, minimum at price zero & 198,024 & -- & 952 & -- \\
+Second exports at price 24 & 98,729 & 49.86 & 177 & 18.59 \\
+\quad read at least once & 87,218 & 88.34 & 79 & 44.63 \\
 References proposed & 566,530,955 & -- & 201,915 & -- \\
 \quad stored & 368,397,030 & 65.03 & 43,407 & 21.50 \\
 \quad\quad across a second export & 106,083,428 & 28.80 & 5,778 & 13.31 \\
@@ -23,10 +24,10 @@ Field values & 1,402,376,201 & -- & 878,746 & -- \\
 %% end funnel
 
 %% begin pairs
-Loghub files up to 192~MiB & 11 & 6/5 & 8 & 1.04 & 11 & 3.07 & 11 & 28.23 \\
-Loghub interior blocks & 5 & 8/7 & 9 & 1.18 & 15 & 4.36 & 15 & 53.89 \\
-Hadoop, members joined directly & 1 & 1/0 & 1 & 1.17 & 1 & 2.84 & 1 & 39.33 \\
-LO2v2 runs & 16 & 8/8 & 0 & 0.93 & 16 & 1.20 & 16 & 15.74 \\
+Loghub files up to 192~MiB & 11 & 11 (6/5) & 8 & 1.04 & 11 & 3.07 & 11 & 28.23 \\
+Loghub windows of larger files & 5 & 15 (8/7) & 9 & 1.18 & 15 & 4.36 & 15 & 53.89 \\
+Hadoop, joined directly & 1 & 1 (1/0) & 1 & 1.17 & 1 & 2.84 & 1 & 39.33 \\
+LO2v2 runs & 16 & 16 (8/8) & 0 & 0.93 & 16 & 1.20 & 16 & 15.74 \\
 %% end pairs
 
 %% begin price
@@ -73,6 +74,7 @@ Hadoop & 24.45 & 41.09 & 29.39 & \textbf{91.28} & 31.90 & 12.30 & 9.43 & \textbf
 OpenStack & 12.35 & 20.10 & 13.69 & \textbf{17.15} & 32.81 & 12.49 & 9.62 & \textbf{101.23} \\
 OpenSSH & 25.57 & 49.13 & 36.26 & \textbf{128.15} & 33.90 & 43.50 & 22.71 & \textbf{538.27} \\
 Android & 24.38 & 27.02 & 19.71 & \textbf{73.87} & 27.61 & 30.14 & 8.35 & \textbf{537.40} \\
+\midrule
 BGL & 23.58 & 30.92 & 21.56 & \textbf{61.58} & 30.13 & 35.54 & 7.55 & \textbf{473.33} \\
 HDFS & 25.19 & 25.31 & 18.66 & \textbf{79.44} & 34.58 & 23.44 & 7.27 & \textbf{518.37} \\
 Spark & 26.03 & 38.30 & 25.46 & \textbf{121.43} & 32.60 & 10.37 & 5.41 & \textbf{781.29} \\

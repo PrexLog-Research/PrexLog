@@ -71,8 +71,11 @@ center-neighbor,"4,102,162"
 center-keyed,"3,990,330"
 center-both,"3,974,090"
 score-rigid-million,19.4
+lo-larger-rigid,9
 score-icm-million,61.7
+lo-larger-icm,4
 score-private-million,"3,417.7"
+lo-larger-private,12
 relations-million,17.8
 relations-without-reward-pct,73
 exports,"98,729"
@@ -149,6 +152,12 @@ tb-saving-private-pct,17.38
 tb-saving-rigid-pct,5.17
 tb-saving-icm-pct,2.67
 tb-gap-unrestricted,"14,188"
+spread-loghub-low,$-$39.2
+spread-loghub-high,28.9
+spread-lo-low,$-$9.2
+spread-lo-high,$-$6.4
+spread-tb-low,40.2
+spread-tb-high,41.8
 gap-instances,"4,608"
 gap-strict,"2,469"
 example-score,"13,058"

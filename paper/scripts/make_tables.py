@@ -156,6 +156,8 @@ class Study:
                 pair = cols[j // 4 * 4 + 2:j // 4 * 4 + 4]      # LogNexus and PrexLog on the same host
                 line.append(rf'\textbf{{{two(c[k])}}}' if j % 4 > 1 and c[k] == max(g[k] for g in pair) else two(c[k]))
             out.append(line)
+        small = sum(v['input'] <= 192 * 2 ** 20 for v in self.ours.values())      # names are in order of size
+        out.insert(small, r'\midrule')
         return body(out + [r'\midrule', ['Mean'] + [two(st.mean(c.values())) for c in cols]])
 
     def table_systems(self):
@@ -239,7 +241,8 @@ class Study:
         for m in ARMS:
             v = c[m]
             out.append([NAMES[m], f'{v["total"] / 1e6:.3f}', minus(f'{v["diff"]:,}'), minus(f'{v["rest"]:,}'), f'{v["win"]}/{v["tie"]}/{v["loss"]}', f'{v["gm"]:.5f}', f'[{v["ci"][0]:.5f}, {v["ci"][1]:.5f}]', f'{v["holm"]:.4f}'])
-        return body(out + [r'\midrule', ['PrexLog', f'{sum(self.log["bind"].values()) / 1e6:.3f}'] + ['--'] * 6])
+        # Private stores no references, the other controls change their selection.
+        return body(out[:1] + [r'\midrule'] + out[1:] + [r'\midrule', ['PrexLog', f'{sum(self.log["bind"].values()) / 1e6:.3f}'] + ['--'] * 6])
 
     def table_price(self):
         out = []
@@ -279,7 +282,7 @@ class Study:
 
     def table_funnel(self):
         spec = [('Field sites', 'sites', None), ('\\quad reading the keyed interface', 'right', 'sites'), ('Distinct relations with a contact', 'links', None), ('\\quad with a positive reward', 'profitable', 'links'),
-                ('Second exports needed at price zero', 'free_dual', None), ('\\quad opened at price 24', 'fit_dual', 'free_dual'), ('\\quad\\quad read at least once', 'used_dual', 'fit_dual'),
+                ('Second exports, minimum at price zero', 'free_dual', None), ('Second exports at price 24', 'fit_dual', 'free_dual'), ('\\quad read at least once', 'used_dual', 'fit_dual'),
                 ('References proposed', 'proposed', None), ('\\quad stored', 'switched', 'proposed'), ('\\quad\\quad across a second export', 'dual_contacts', 'switched'),
                 ('Field values', 'scalars', None), ('\\quad stored as a reference', 'switched', 'scalars')]
         out = []
@@ -312,11 +315,11 @@ class Study:
 
     def table_pairs(self):
         out = []
-        for label, name in (('Loghub files up to 192~MiB', 'short'), ('Loghub interior blocks', 'timing'), ('Hadoop, members joined directly', 'join'), ('LO2v2 runs', 'external')):
+        for label, name in (('Loghub files up to 192~MiB', 'short'), ('Loghub windows of larger files', 'timing'), ('Hadoop, joined directly', 'join'), ('LO2v2 runs', 'external')):
             n, units, v = self.pairs(name)
             first = [r['first'] for r in self.load(name + '_pairs')]
             assert first.count('LN') + first.count('trial') == n
-            out.append([label, units, f'{first.count("LN")}/{first.count("trial")}'] + [x for m in METRICS for x in (v[m][0], f'{v[m][1]:.2f}')])
+            out.append([label, units, f'{n} ({first.count("LN")}/{first.count("trial")})'] + [x for m in METRICS for x in (v[m][0], f'{v[m][1]:.2f}')])
         return body(out)
 
     def tables(self):
@@ -412,6 +415,7 @@ class Study:
             return sum(score.values())
         for m in ('rigid', 'icm', 'private'):
             put(f'score-{m}-million', f"{advantage('Loghub', m) / 1e6:,.1f}")
+            put(f'lo-larger-{m}', sum(self.lo['bind'][k] > self.lo[m][k] for k in self.lo['bind']))
         assert against == 9
         # RQ3
         P = lambda col, w='Loghub': self.ports_sum(w, col)
@@ -475,6 +479,9 @@ class Study:
         for m in ('private', 'rigid', 'icm'):
             put(f'tb-saving-{m}-pct', f"{100 - share(tb['bind'], tb[m]):.2f}")
         put('tb-gap-unrestricted', n(tb['bind'] - tb['onesided']))
+        for work, t in (('loghub', self.log), ('lo', self.lo), ('tb', self.trace)):
+            spread = [100 * (1 - t['bind'][k] / t['LN'][k]) for k in t['bind']]
+            put(f'spread-{work}-low', minus(f'{min(spread):.1f}')), put(f'spread-{work}-high', minus(f'{max(spread):.1f}'))
         # Theory and worked example
         x = self.load('crossovers')
         margin = [int(r['receivers']) * (int(r['gain']) - 8) - int(r['fee']) - int(r['price']) for r in x]

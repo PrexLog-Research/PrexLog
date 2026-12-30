@@ -1,6 +1,8 @@
 """Archive saving of every unit in three workloads over LogNexus and over private coding, each panel with its own range."""
 from style import *
 
+HEIGHT = 151
+
 
 def draw(results, folder):
     def sizes(name, mode=None):
@@ -10,8 +12,8 @@ def draw(results, folder):
             ('TraceBench', sizes('trace_controls', 'bind'), sizes('trace_reference'), sizes('trace_controls', 'private'), 's', GREEN)]
     limits = {(0, 0): (-45, 35, (-40, -20, 0, 20)), (0, 1): (-9.7, -5.9, (-9, -8, -7, -6)), (0, 2): (38.4, 43.4, (39, 40, 41, 42, 43)),
               (1, 0): (-.8, 10.6, (0, 5, 10)), (1, 1): (-1.45, .75, (-1, -.5, 0, .5)), (1, 2): (15.8, 19.2, (16, 17, 18, 19))}
-    height, side, gap, tall = 156, 98, 33, 46
-    boxes = [(34 + c * (side + gap - 1), (20 if r else 20 + tall + 24) + 12, side, tall) for r in (0, 1) for c in range(3)]
+    height, side, gap, tall, floor = HEIGHT, 98, 33, (HEIGHT - 58.5) / 2, 35
+    boxes = [(34 + c * (side + gap - 1), floor if r else floor + tall + 23, side, tall) for r in (0, 1) for c in range(3)]
     fig, axes = panels(height, boxes)
     for r, name in enumerate(('LogNexus', 'Private')):
         for c, (title, ours, *base, shape, color) in enumerate(work):
@@ -32,5 +34,6 @@ def draw(results, folder):
                 ax.set_ylabel(name, labelpad=4)
             if r:
                 p = ax.get_position()
-                fig.text((p.x0 + p.x1) / 2, 8 / height, f'({"abc"[c]}) {title}', ha='center', va='center')
+                ax.set_xlabel('Saving (%)', labelpad=2)
+                fig.text((p.x0 + p.x1) / 2, (floor - 26.5) / height, f'({"abc"[c]}) {title}', ha='center', va='top')
     save(fig, folder, 'transfer')

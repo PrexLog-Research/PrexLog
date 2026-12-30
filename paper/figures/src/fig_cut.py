@@ -1,6 +1,8 @@
 """Minimum cut around open.from in the worked example, with the capacities of the fitted instance."""
 from style import *
 
+HEIGHT = 104
+
 
 def draw(results, folder):
     d = example(results)
@@ -9,30 +11,31 @@ def draw(results, folder):
     f = lambda v: f'{v:,}'
     n, k, own = f(reward[2, 1, 'N']), f(reward[7, 1, 'K']), f(reward[1, 7, 'K'])
     price, fee = f(d['settings']['port_price']), f(d['settings']['class_fee'])
-    fig, ax = canvas(126.5)
-    top, mid, low, edge = 106.5, 62, 12, 207
-    ax.add_patch(Polygon([(0, 42), (0, 126.5), (edge, 126.5), (edge, 42)], closed=True, fc=PEACH, ec='none', alpha=.55, zorder=0))
-    ax.plot([edge, edge], [0, 126.5], color=GREY, lw=.9, ls=(0, (4, 2)), zorder=1)
-    nodes = {'s': (12, mid, 11, 's'), 'to': (88, mid, 15, 'z(to)'), 'l': (164, mid, 19, 'ℓ(from)'), 'u': (249, mid, 19, 'u(from)'),
-             'ack': (317, mid, 17, 'z(ack)'), 't': (WIDTH - 12, mid, 11, 't'), 'from': (232, low, 19, 'z(from)'), 'A': (164, top, 15, 'A(to)')}
+    fig, ax = canvas(HEIGHT)
+    top, mid, low, edge = HEIGHT - 10, HEIGHT / 2, 10, 205
+    ax.add_patch(Polygon([(0, 0), (0, HEIGHT), (edge, HEIGHT), (edge, 0)], closed=True, fc='#f3f3f3', ec='none', zorder=0))
+    ax.plot([edge, edge], [0, HEIGHT], color=INK, lw=1.0, ls=(0, (4, 2)), zorder=1)
+    nodes = {'s': (12, mid, 11, 's'), 'to': (78, mid, 15, 'z(to)'), 'l': (148, mid, 19, 'ℓ(from)'), 'u': (258, mid, 19, 'u(from)'),
+             'ack': (324, mid, 17, 'z(ack)'), 't': (WIDTH - 12, mid, 11, 't'), 'from': (232, low, 19, 'z(from)'), 'A': (148, top, 15, 'A(to)')}
     for x, y, w, label in nodes.values():
         box(ax, x - w, y - 9, 2 * w, 18, INK, 'white', .8, 8.9, zorder=4)
         text(ax, x, y, label, zorder=5)
 
-    def link(start, end, label, at, color=INK, lw=1.0):
-        arrow(ax, start, end, color, 0, '-', lw)
+    def link(start, end, label, at, color=INK, lw=1.0, style='-'):
+        arrow(ax, start, end, color, 0, style, lw, 7 if lw < 1.5 else 9)
         text(ax, *at, label, color)
 
-    link((23, mid), (73, mid), n, (47, mid + 8), ORANGE)
-    link((103, mid), (145, mid), n, (122, mid + 8), ORANGE)
-    link((183, mid), (230, mid), price, (194, mid + 8), INK, 1.7)
-    link((268, mid), (300, mid), k, (283, mid + 8), BLUE)
-    link((334, mid), (WIDTH - 23, mid), k, (349, mid - 8), BLUE)
-    link((97, mid + 9), (149, top - 3), 'M', (113, mid + 26), GREY)
-    link((179, top - 1), (WIDTH - 16, mid + 10), fee, (272, top - 5), INK, 1.7)
-    link((243, mid - 9), (238, low + 9), 'M', (250, low + 24), GREY)
-    link((217, low + 8), (177, mid - 9), 'M', (187, low + 18), GREY)
-    link((251, low + 1), (WIDTH - 17, mid - 10), own, (330, low + 11), BLUE)
-    text(ax, 4, 114, 'source side, label 0', GREY, 'left')
-    text(ax, WIDTH - 2, 114, 'sink side, label 1', GREY, 'right')
+    dash = (0, (3.2, 1.6))
+    link((23, mid), (63, mid), n, (42, mid + 7.5), ORANGE)
+    link((93, mid), (129, mid), n, (110, mid + 7.5), ORANGE)
+    link((167, mid), (239, mid), f'price {price}', (186, mid + 8), INK, 1.9)
+    link((277, mid), (307, mid), k, (291, mid + 7.5), BLUE, 1.0, dash)
+    link((341, mid), (WIDTH - 23, mid), k, (351, mid - 7.5), BLUE, 1.0, dash)
+    link((86, mid + 9), (133, top - 3), 'M', (99, (mid + top) / 2 + 5.5), GREY)
+    link((163, top - 1), (WIDTH - 15, mid + 9.5), f'class fee {fee}', (292, (mid + top) / 2 + 12), INK, 1.9)
+    link((252, mid - 9), (239, low + 9), 'M', (254, (mid + low) / 2 - 1), GREY)
+    link((216, low + 8), (161, mid - 9), 'M', (183, (mid + low) / 2 - 5), GREY)
+    link((251, low), (WIDTH - 13, mid - 9), own, (300, low + 3), BLUE, 1.0, dash)
+    text(ax, 4, 8, 'source side, label 0', GREY, 'left')
+    text(ax, WIDTH - 2, 8, 'sink side, label 1', GREY, 'right')
     save(fig, folder, 'cut')
